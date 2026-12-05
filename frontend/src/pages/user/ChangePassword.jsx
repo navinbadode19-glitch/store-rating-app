@@ -4,15 +4,10 @@ import { validatePassword } from '../../utils/validation';
 import '../auth/Auth.css';
 import '../admin/Admin.css';
 
-<<<<<<< HEAD
-export default function ChangePassword() {
-  const [form, setForm] = useState({ currentPassword: '', newPassword: '', confirmPassword: '' });
-=======
 const emptyForm = { currentPassword: '', newPassword: '', confirmPassword: '' };
 
 export default function ChangePassword() {
   const [form, setForm] = useState(emptyForm);
->>>>>>> 3a59eb989138f91c0eefbdc7fa72534d04b5d7cb
   const [errors, setErrors] = useState({});
   const [apiError, setApiError] = useState('');
   const [success, setSuccess] = useState('');
@@ -29,21 +24,12 @@ export default function ChangePassword() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-<<<<<<< HEAD
-    const errs = {};
-
-    if (!form.currentPassword) errs.currentPassword = 'Current password is required';
-
-    const pwErr = validatePassword(form.newPassword);
-    if (pwErr) errs.newPassword = pwErr;
-=======
 
     const errs = {};
     if (!form.currentPassword) errs.currentPassword = 'Current password is required';
 
     const passwordErr = validatePassword(form.newPassword);
     if (passwordErr) errs.newPassword = passwordErr;
->>>>>>> 3a59eb989138f91c0eefbdc7fa72534d04b5d7cb
 
     if (form.newPassword !== form.confirmPassword) {
       errs.confirmPassword = 'Passwords do not match';
@@ -61,11 +47,7 @@ export default function ChangePassword() {
         newPassword: form.newPassword,
       });
       setSuccess(res.data.message);
-<<<<<<< HEAD
-      setForm({ currentPassword: '', newPassword: '', confirmPassword: '' });
-=======
       setForm(emptyForm);
->>>>>>> 3a59eb989138f91c0eefbdc7fa72534d04b5d7cb
     } catch (err) {
       setApiError(err.response?.data?.message || 'Failed to change password');
     } finally {

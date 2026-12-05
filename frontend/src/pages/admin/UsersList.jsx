@@ -4,8 +4,6 @@ import api from '../../api/axios';
 import DataTable from '../../components/DataTable';
 import './Admin.css';
 
-<<<<<<< HEAD
-=======
 const columns = [
   { key: 'name', label: 'Name' },
   { key: 'email', label: 'Email' },
@@ -13,7 +11,6 @@ const columns = [
   { key: 'role', label: 'Role' },
 ];
 
->>>>>>> 3a59eb989138f91c0eefbdc7fa72534d04b5d7cb
 export default function UsersList() {
   const [users, setUsers] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -26,10 +23,6 @@ export default function UsersList() {
     setLoading(true);
     try {
       const params = { ...filters, sortBy, order };
-<<<<<<< HEAD
-      // Remove empty params
-=======
->>>>>>> 3a59eb989138f91c0eefbdc7fa72534d04b5d7cb
       Object.keys(params).forEach((k) => { if (!params[k]) delete params[k]; });
       const res = await api.get('/admin/users', { params });
       setUsers(res.data);
@@ -53,16 +46,6 @@ export default function UsersList() {
     fetchUsers();
   };
 
-<<<<<<< HEAD
-  const columns = [
-    { key: 'name', label: 'Name' },
-    { key: 'email', label: 'Email' },
-    { key: 'address', label: 'Address' },
-    { key: 'role', label: 'Role' },
-  ];
-
-=======
->>>>>>> 3a59eb989138f91c0eefbdc7fa72534d04b5d7cb
   const renderCell = (row, key) => {
     if (key === 'role') {
       return <span className={`role-badge role-${row.role}`}>{row.role}</span>;

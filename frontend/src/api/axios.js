@@ -5,10 +5,6 @@ const api = axios.create({
   headers: { 'Content-Type': 'application/json' },
 });
 
-<<<<<<< HEAD
-// Attach JWT to every request
-=======
->>>>>>> 3a59eb989138f91c0eefbdc7fa72534d04b5d7cb
 api.interceptors.request.use((config) => {
   const token = localStorage.getItem('token');
   if (token) {
@@ -17,11 +13,7 @@ api.interceptors.request.use((config) => {
   return config;
 });
 
-<<<<<<< HEAD
-// Handle 401 globally
-=======
 // expired or invalid token: clear the session and go back to login
->>>>>>> 3a59eb989138f91c0eefbdc7fa72534d04b5d7cb
 api.interceptors.response.use(
   (res) => res,
   (err) => {

@@ -3,11 +3,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-<<<<<<< HEAD
-  background: linear-gradient(160deg, #0D0E11 0%, #16181D 100%);
-=======
   background: linear-gradient(160deg, #0f0c29 0%, #1a1145 30%, #302b63 60%, #24243e 100%);
->>>>>>> 3a59eb989138f91c0eefbdc7fa72534d04b5d7cb
   padding: 2rem;
   position: relative;
   overflow: hidden;
@@ -20,13 +16,8 @@
   left: -50%;
   width: 200%;
   height: 200%;
-<<<<<<< HEAD
-  background: radial-gradient(circle at 30% 40%, rgba(229, 169, 60, 0.05) 0%, transparent 50%),
-              radial-gradient(circle at 70% 60%, rgba(56, 189, 248, 0.05) 0%, transparent 50%);
-=======
   background: radial-gradient(circle at 30% 40%, rgba(240, 180, 41, 0.06) 0%, transparent 50%),
               radial-gradient(circle at 70% 60%, rgba(99, 102, 241, 0.06) 0%, transparent 50%);
->>>>>>> 3a59eb989138f91c0eefbdc7fa72534d04b5d7cb
   animation: bgPulse 8s ease-in-out infinite;
 }
 
@@ -39,15 +30,9 @@
   position: relative;
   width: 100%;
   max-width: 420px;
-<<<<<<< HEAD
-  background: rgba(22, 24, 29, 0.96);
-  backdrop-filter: blur(24px);
-  border: 1px solid rgba(226, 232, 240, 0.08);
-=======
   background: rgba(255, 255, 255, 0.04);
   backdrop-filter: blur(24px);
   border: 1px solid rgba(255, 255, 255, 0.08);
->>>>>>> 3a59eb989138f91c0eefbdc7fa72534d04b5d7cb
   border-radius: 20px;
   padding: 2.5rem;
   box-shadow: 0 24px 48px rgba(0, 0, 0, 0.3);
@@ -67,13 +52,8 @@
 .auth-logo {
   display: inline-block;
   font-size: 2.5rem;
-<<<<<<< HEAD
-  color: #E5A93C;
-  filter: drop-shadow(0 0 16px rgba(229, 169, 60, 0.35));
-=======
   color: #f0b429;
   filter: drop-shadow(0 0 16px rgba(240, 180, 41, 0.4));
->>>>>>> 3a59eb989138f91c0eefbdc7fa72534d04b5d7cb
   margin-bottom: 0.75rem;
 }
 
@@ -86,11 +66,7 @@
   margin: 0 0 0.35rem;
   font-size: 1.6rem;
   font-weight: 700;
-<<<<<<< HEAD
-  color: #E2E8F0;
-=======
   color: #fff;
->>>>>>> 3a59eb989138f91c0eefbdc7fa72534d04b5d7cb
 }
 
 .auth-header p {
@@ -130,17 +106,10 @@
 .form-group select,
 .form-group textarea {
   padding: 0.75rem 1rem;
-<<<<<<< HEAD
-  border: 1px solid rgba(226, 232, 240, 0.12);
-  border-radius: 10px;
-  background: #0D0E11;
-  color: #E2E8F0;
-=======
   border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 10px;
   background: rgba(255, 255, 255, 0.05);
   color: #fff;
->>>>>>> 3a59eb989138f91c0eefbdc7fa72534d04b5d7cb
   font-size: 0.9rem;
   transition: all 0.2s ease;
   outline: none;
@@ -153,15 +122,9 @@
 .form-group input:focus,
 .form-group select:focus,
 .form-group textarea:focus {
-<<<<<<< HEAD
-  border-color: rgba(56, 189, 248, 0.65);
-  background: #16181D;
-  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.1);
-=======
   border-color: rgba(240, 180, 41, 0.5);
   background: rgba(255, 255, 255, 0.07);
   box-shadow: 0 0 0 3px rgba(240, 180, 41, 0.1);
->>>>>>> 3a59eb989138f91c0eefbdc7fa72534d04b5d7cb
 }
 
 .form-group select {
@@ -169,13 +132,8 @@
 }
 
 .form-group select option {
-<<<<<<< HEAD
-  background: #16181D;
-  color: #E2E8F0;
-=======
   background: #1a1145;
   color: #fff;
->>>>>>> 3a59eb989138f91c0eefbdc7fa72534d04b5d7cb
 }
 
 .field-error {
@@ -198,13 +156,8 @@
   padding: 0.8rem;
   border: none;
   border-radius: 10px;
-<<<<<<< HEAD
-  background: linear-gradient(135deg, #38BDF8, #2563EB);
-  color: #0D0E11;
-=======
   background: linear-gradient(135deg, #f0b429, #e8850c);
   color: #0f0c29;
->>>>>>> 3a59eb989138f91c0eefbdc7fa72534d04b5d7cb
   font-size: 0.95rem;
   font-weight: 700;
   cursor: pointer;
@@ -214,11 +167,7 @@
 
 .btn-primary:hover:not(:disabled) {
   transform: translateY(-1px);
-<<<<<<< HEAD
-  box-shadow: 0 8px 24px rgba(56, 189, 248, 0.25);
-=======
   box-shadow: 0 8px 24px rgba(240, 180, 41, 0.3);
->>>>>>> 3a59eb989138f91c0eefbdc7fa72534d04b5d7cb
 }
 
 .btn-primary:disabled {
@@ -240,11 +189,7 @@
 }
 
 .auth-footer a {
-<<<<<<< HEAD
-  color: #38BDF8;
-=======
   color: #f0b429;
->>>>>>> 3a59eb989138f91c0eefbdc7fa72534d04b5d7cb
   text-decoration: none;
   font-weight: 600;
   transition: color 0.2s ease;

@@ -2,11 +2,6 @@ import { useState, useEffect } from 'react';
 import api from '../../api/axios';
 import DataTable from '../../components/DataTable';
 import StarRating from '../../components/StarRating';
-<<<<<<< HEAD
-import '../../pages/admin/Admin.css';
-import './User.css';
-
-=======
 import '../admin/Admin.css';
 import './User.css';
 
@@ -17,18 +12,13 @@ const columns = [
   { key: 'myRating', label: 'My Rating', sortable: false },
 ];
 
->>>>>>> 3a59eb989138f91c0eefbdc7fa72534d04b5d7cb
 export default function UserStoreList() {
   const [stores, setStores] = useState([]);
   const [loading, setLoading] = useState(true);
   const [filters, setFilters] = useState({ name: '', address: '' });
   const [sortBy, setSortBy] = useState('name');
   const [order, setOrder] = useState('asc');
-<<<<<<< HEAD
-  const [submitting, setSubmitting] = useState(null); // store id being rated
-=======
   const [submitting, setSubmitting] = useState(null); // id of the store being rated
->>>>>>> 3a59eb989138f91c0eefbdc7fa72534d04b5d7cb
 
   const fetchStores = async () => {
     setLoading(true);
@@ -66,10 +56,6 @@ export default function UserStoreList() {
       } else {
         await api.post(`/stores/${storeId}/rating`, { rating });
       }
-<<<<<<< HEAD
-      // Refresh the list
-=======
->>>>>>> 3a59eb989138f91c0eefbdc7fa72534d04b5d7cb
       await fetchStores();
     } catch (err) {
       console.error('Failed to submit rating:', err);
@@ -78,16 +64,6 @@ export default function UserStoreList() {
     }
   };
 
-<<<<<<< HEAD
-  const columns = [
-    { key: 'name', label: 'Store Name' },
-    { key: 'address', label: 'Address' },
-    { key: 'rating', label: 'Overall Rating', sortable: true },
-    { key: 'myRating', label: 'My Rating', sortable: false },
-  ];
-
-=======
->>>>>>> 3a59eb989138f91c0eefbdc7fa72534d04b5d7cb
   const renderCell = (row, key) => {
     if (key === 'rating') {
       return (

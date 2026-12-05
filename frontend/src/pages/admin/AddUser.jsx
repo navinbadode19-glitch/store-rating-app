@@ -1,11 +1,7 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import api from '../../api/axios';
-<<<<<<< HEAD
-import { validateForm, validatePassword } from '../../utils/validation';
-=======
 import { validateForm } from '../../utils/validation';
->>>>>>> 3a59eb989138f91c0eefbdc7fa72534d04b5d7cb
 import './Admin.css';
 
 export default function AddUser() {
@@ -25,10 +21,7 @@ export default function AddUser() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-<<<<<<< HEAD
-=======
 
->>>>>>> 3a59eb989138f91c0eefbdc7fa72534d04b5d7cb
     const validationErrors = validateForm(form);
     if (Object.keys(validationErrors).length > 0) {
       setErrors(validationErrors);
@@ -40,14 +33,8 @@ export default function AddUser() {
       await api.post('/admin/users', form);
       navigate('/admin/users');
     } catch (err) {
-<<<<<<< HEAD
-      const msg = err.response?.data?.message || 'Failed to create user';
-      const fieldErrors = err.response?.data?.errors;
-      setApiError(fieldErrors ? fieldErrors.join(', ') : msg);
-=======
       const fieldErrors = err.response?.data?.errors;
       setApiError(fieldErrors ? fieldErrors.join(', ') : err.response?.data?.message || 'Failed to create user');
->>>>>>> 3a59eb989138f91c0eefbdc7fa72534d04b5d7cb
     } finally {
       setLoading(false);
     }
@@ -71,11 +58,7 @@ export default function AddUser() {
 
           <div className="form-group">
             <label htmlFor="name">Full Name</label>
-<<<<<<< HEAD
-            <input type="text" id="name" name="name" value={form.name} onChange={handleChange} placeholder="Max 60 characters" required />
-=======
             <input type="text" id="name" name="name" value={form.name} onChange={handleChange} placeholder="20-60 characters" required />
->>>>>>> 3a59eb989138f91c0eefbdc7fa72534d04b5d7cb
             {errors.name && <span className="field-error">{errors.name}</span>}
           </div>
 

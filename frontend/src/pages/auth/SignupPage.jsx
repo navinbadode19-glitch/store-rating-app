@@ -15,10 +15,6 @@ export default function SignupPage() {
   const handleChange = (e) => {
     setForm({ ...form, [e.target.name]: e.target.value });
     setApiError('');
-<<<<<<< HEAD
-    // Clear field error on change
-=======
->>>>>>> 3a59eb989138f91c0eefbdc7fa72534d04b5d7cb
     if (errors[e.target.name]) {
       setErrors({ ...errors, [e.target.name]: '' });
     }
@@ -41,18 +37,8 @@ export default function SignupPage() {
       setSuccess(true);
       setTimeout(() => navigate('/login'), 2000);
     } catch (err) {
-<<<<<<< HEAD
-      const msg = err.response?.data?.message || 'Registration failed';
-      const fieldErrors = err.response?.data?.errors;
-      if (fieldErrors) {
-        setApiError(fieldErrors.join(', '));
-      } else {
-        setApiError(msg);
-      }
-=======
       const fieldErrors = err.response?.data?.errors;
       setApiError(fieldErrors ? fieldErrors.join(', ') : err.response?.data?.message || 'Registration failed');
->>>>>>> 3a59eb989138f91c0eefbdc7fa72534d04b5d7cb
     } finally {
       setLoading(false);
     }
@@ -92,11 +78,7 @@ export default function SignupPage() {
               name="name"
               value={form.name}
               onChange={handleChange}
-<<<<<<< HEAD
-              placeholder="Enter your full name (max 60 chars)"
-=======
               placeholder="Enter your full name (20-60 chars)"
->>>>>>> 3a59eb989138f91c0eefbdc7fa72534d04b5d7cb
               required
               autoFocus
             />

@@ -1,8 +1,4 @@
-<<<<<<< HEAD
-/* ── Admin Pages ─────────────────────────────────────────────── */
-=======
 /* Admin pages */
->>>>>>> 3a59eb989138f91c0eefbdc7fa72534d04b5d7cb
 
 .page-content {
   max-width: 1200px;
@@ -31,11 +27,7 @@
   font-size: 0.9rem;
 }
 
-<<<<<<< HEAD
-/* ── Stats Cards ─────────────────────────────────────────────── */
-=======
 /* Stats cards */
->>>>>>> 3a59eb989138f91c0eefbdc7fa72534d04b5d7cb
 .stats-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
@@ -59,15 +51,9 @@
   box-shadow: 0 12px 32px rgba(0, 0, 0, 0.2);
 }
 
-<<<<<<< HEAD
-.gradient-blue { border-left: 4px solid #38BDF8; }
-.gradient-purple { border-left: 4px solid #a78bfa; }
-.gradient-gold { border-left: 4px solid #E5A93C; }
-=======
 .gradient-blue { border-left: 4px solid #60a5fa; }
 .gradient-purple { border-left: 4px solid #a78bfa; }
 .gradient-gold { border-left: 4px solid #f0b429; }
->>>>>>> 3a59eb989138f91c0eefbdc7fa72534d04b5d7cb
 
 .stat-icon {
   font-size: 2.5rem;
@@ -93,11 +79,7 @@
   margin-top: 0.2rem;
 }
 
-<<<<<<< HEAD
-/* ── Filter Bar ──────────────────────────────────────────────── */
-=======
 /* Filter bar */
->>>>>>> 3a59eb989138f91c0eefbdc7fa72534d04b5d7cb
 .filter-bar {
   display: flex;
   gap: 0.75rem;
@@ -125,15 +107,6 @@
 
 .filter-bar input:focus,
 .filter-bar select:focus {
-<<<<<<< HEAD
-  border-color: rgba(56, 189, 248, 0.65);
-  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.1);
-}
-
-.filter-bar select option {
-  background: #16181D;
-  color: #E2E8F0;
-=======
   border-color: rgba(240, 180, 41, 0.5);
   box-shadow: 0 0 0 3px rgba(240, 180, 41, 0.1);
 }
@@ -141,7 +114,6 @@
 .filter-bar select option {
   background: #1a1145;
   color: #fff;
->>>>>>> 3a59eb989138f91c0eefbdc7fa72534d04b5d7cb
 }
 
 .btn-filter {
@@ -157,19 +129,11 @@
 }
 
 .btn-filter:hover {
-<<<<<<< HEAD
-  background: rgba(56, 189, 248, 0.12);
-  color: #38BDF8;
-}
-
-/* ── Buttons ─────────────────────────────────────────────────── */
-=======
   background: rgba(240, 180, 41, 0.15);
   color: #f0b429;
 }
 
 /* Buttons */
->>>>>>> 3a59eb989138f91c0eefbdc7fa72534d04b5d7cb
 .btn-secondary {
   padding: 0.55rem 1.25rem;
   border: 1px solid rgba(255, 255, 255, 0.15);
@@ -187,11 +151,7 @@
   color: #fff;
 }
 
-<<<<<<< HEAD
-/* ── Role Badge ──────────────────────────────────────────────── */
-=======
 /* Role badge */
->>>>>>> 3a59eb989138f91c0eefbdc7fa72534d04b5d7cb
 .role-badge {
   display: inline-block;
   padding: 0.2rem 0.65rem;
@@ -203,17 +163,10 @@
 }
 
 .role-admin { background: rgba(239, 68, 68, 0.15); color: #f87171; }
-<<<<<<< HEAD
-.role-user { background: rgba(56, 189, 248, 0.12); color: #38BDF8; }
-.role-owner { background: rgba(167, 139, 250, 0.15); color: #a78bfa; }
-
-/* ── Detail Card ─────────────────────────────────────────────── */
-=======
 .role-user { background: rgba(96, 165, 250, 0.15); color: #60a5fa; }
 .role-owner { background: rgba(167, 139, 250, 0.15); color: #a78bfa; }
 
 /* Detail card */
->>>>>>> 3a59eb989138f91c0eefbdc7fa72534d04b5d7cb
 .detail-card,
 .form-card {
   background: rgba(255, 255, 255, 0.03);
@@ -255,11 +208,7 @@
 }
 
 .rating-number {
-<<<<<<< HEAD
-  color: #E5A93C;
-=======
   color: #f0b429;
->>>>>>> 3a59eb989138f91c0eefbdc7fa72534d04b5d7cb
   font-weight: 700;
   font-size: 0.95rem;
 }
@@ -276,11 +225,7 @@
   font-size: 1.1rem;
 }
 
-<<<<<<< HEAD
-/* ── Admin Form ──────────────────────────────────────────────── */
-=======
 /* Admin form */
->>>>>>> 3a59eb989138f91c0eefbdc7fa72534d04b5d7cb
 .admin-form {
   display: flex;
   flex-direction: column;
@@ -288,11 +233,7 @@
   max-width: 500px;
 }
 
-<<<<<<< HEAD
-/* ── Loading ─────────────────────────────────────────────────── */
-=======
 /* Loading */
->>>>>>> 3a59eb989138f91c0eefbdc7fa72534d04b5d7cb
 .loading-state {
   text-align: center;
   padding: 3rem;
@@ -300,11 +241,7 @@
   font-size: 1rem;
 }
 
-<<<<<<< HEAD
-/* ── Animations ──────────────────────────────────────────────── */
-=======
 /* Animations */
->>>>>>> 3a59eb989138f91c0eefbdc7fa72534d04b5d7cb
 @keyframes fadeUp {
   from { opacity: 0; transform: translateY(16px); }
   to { opacity: 1; transform: translateY(0); }

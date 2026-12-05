@@ -1,9 +1,5 @@
 import { createSlice } from '@reduxjs/toolkit';
 
-<<<<<<< HEAD
-// Try to rehydrate from localStorage
-=======
->>>>>>> 3a59eb989138f91c0eefbdc7fa72534d04b5d7cb
 const savedUser = localStorage.getItem('user');
 const savedToken = localStorage.getItem('token');
 
