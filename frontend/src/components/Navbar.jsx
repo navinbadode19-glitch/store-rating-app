@@ -3,6 +3,25 @@ import { useNavigate, Link } from 'react-router-dom';
 import { logout } from '../store/authSlice';
 import './Navbar.css';
 
+<<<<<<< HEAD
+=======
+const roleLinks = {
+  admin: [
+    { to: '/admin', label: 'Dashboard' },
+    { to: '/admin/users', label: 'Users' },
+    { to: '/admin/stores', label: 'Stores' },
+  ],
+  user: [
+    { to: '/stores', label: 'Stores' },
+    { to: '/change-password', label: 'Password' },
+  ],
+  owner: [
+    { to: '/owner', label: 'Dashboard' },
+    { to: '/change-password', label: 'Password' },
+  ],
+};
+
+>>>>>>> 3a59eb989138f91c0eefbdc7fa72534d04b5d7cb
 export default function Navbar() {
   const { isAuthenticated, user } = useSelector((state) => state.auth);
   const dispatch = useDispatch();
@@ -15,6 +34,7 @@ export default function Navbar() {
 
   if (!isAuthenticated) return null;
 
+<<<<<<< HEAD
   const roleLinks = {
     admin: [
       { to: '/admin', label: 'Dashboard' },
@@ -31,6 +51,8 @@ export default function Navbar() {
     ],
   };
 
+=======
+>>>>>>> 3a59eb989138f91c0eefbdc7fa72534d04b5d7cb
   const links = roleLinks[user?.role] || [];
 
   return (

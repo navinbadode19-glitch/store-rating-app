@@ -10,12 +10,16 @@ const sequelize = new Sequelize(
     port: process.env.DB_PORT || 3306,
     dialect: 'mysql',
     logging: false,
+<<<<<<< HEAD
     pool: {
       max: 10,
       min: 0,
       acquire: 30000,
       idle: 10000,
     },
+=======
+    pool: { max: 10, min: 0, acquire: 30000, idle: 10000 },
+>>>>>>> 3a59eb989138f91c0eefbdc7fa72534d04b5d7cb
   }
 );
 

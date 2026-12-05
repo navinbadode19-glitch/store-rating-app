@@ -9,7 +9,10 @@ async function start() {
     await sequelize.authenticate();
     console.log('✓ Database connected.');
 
+<<<<<<< HEAD
     // Sync models (use { alter: true } in dev to auto-update schema)
+=======
+>>>>>>> 3a59eb989138f91c0eefbdc7fa72534d04b5d7cb
     await sequelize.sync({ alter: true });
     console.log('✓ Models synchronized.');
 

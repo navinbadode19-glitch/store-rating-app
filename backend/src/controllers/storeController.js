@@ -1,5 +1,6 @@
 const { Op, fn, col, literal } = require('sequelize');
 const { Store, Rating } = require('../models');
+<<<<<<< HEAD
 
 /**
  * GET /api/stores
@@ -11,6 +12,13 @@ exports.listStores = async (req, res, next) => {
     const userId = req.user.id;
     const where = {};
 
+=======
+const { roundAverage } = require('../utils/rating');
+
+exports.listStores = async (req, res, next) => {
+  try {
+    const where = {};
+>>>>>>> 3a59eb989138f91c0eefbdc7fa72534d04b5d7cb
     if (req.query.name) {
       where.name = { [Op.like]: `%${req.query.name}%` };
     }
@@ -18,11 +26,17 @@ exports.listStores = async (req, res, next) => {
       where.address = { [Op.like]: `%${req.query.address}%` };
     }
 
+<<<<<<< HEAD
     const sortBy = req.query.sortBy || 'name';
+=======
+    const sortColumns = ['name', 'email', 'address', 'rating'];
+    const sortBy = sortColumns.includes(req.query.sortBy) ? req.query.sortBy : 'name';
+>>>>>>> 3a59eb989138f91c0eefbdc7fa72534d04b5d7cb
     const orderDir = req.query.order === 'desc' ? 'DESC' : 'ASC';
 
     const stores = await Store.findAll({
       where,
+<<<<<<< HEAD
       attributes: {
         include: [
           [fn('AVG', col('ratings.rating')), 'overallRating'],
@@ -35,6 +49,10 @@ exports.listStores = async (req, res, next) => {
           attributes: [],
         },
       ],
+=======
+      attributes: { include: [[fn('AVG', col('ratings.rating')), 'overallRating']] },
+      include: [{ model: Rating, as: 'ratings', attributes: [] }],
+>>>>>>> 3a59eb989138f91c0eefbdc7fa72534d04b5d7cb
       group: ['Store.id'],
       order: sortBy === 'rating'
         ? [[literal('overallRating'), orderDir]]
@@ -42,10 +60,15 @@ exports.listStores = async (req, res, next) => {
       subQuery: false,
     });
 
+<<<<<<< HEAD
     // Fetch user's own ratings for all stores in one query
     const storeIds = stores.map((s) => s.id);
     const myRatings = await Rating.findAll({
       where: { user_id: userId, store_id: { [Op.in]: storeIds } },
+=======
+    const myRatings = await Rating.findAll({
+      where: { user_id: req.user.id, store_id: { [Op.in]: stores.map((s) => s.id) } },
+>>>>>>> 3a59eb989138f91c0eefbdc7fa72534d04b5d7cb
       attributes: ['store_id', 'rating'],
       raw: true,
     });
@@ -55,12 +78,19 @@ exports.listStores = async (req, res, next) => {
     });
 
     const result = stores.map((s) => {
+<<<<<<< HEAD
       const plain = s.toJSON();
       plain.overallRating = plain.overallRating
         ? parseFloat(parseFloat(plain.overallRating).toFixed(1))
         : null;
       plain.myRating = myRatingMap[plain.id] || null;
       return plain;
+=======
+      const store = s.toJSON();
+      store.overallRating = roundAverage(store.overallRating);
+      store.myRating = myRatingMap[store.id] || null;
+      return store;
+>>>>>>> 3a59eb989138f91c0eefbdc7fa72534d04b5d7cb
     });
 
     res.json(result);
@@ -69,10 +99,13 @@ exports.listStores = async (req, res, next) => {
   }
 };
 
+<<<<<<< HEAD
 /**
  * POST /api/stores/:id/rating
  * Submit a new rating (1 to 5).
  */
+=======
+>>>>>>> 3a59eb989138f91c0eefbdc7fa72534d04b5d7cb
 exports.submitRating = async (req, res, next) => {
   try {
     const userId = req.user.id;
@@ -100,10 +133,13 @@ exports.submitRating = async (req, res, next) => {
   }
 };
 
+<<<<<<< HEAD
 /**
  * PUT /api/stores/:id/rating
  * Modify own existing rating.
  */
+=======
+>>>>>>> 3a59eb989138f91c0eefbdc7fa72534d04b5d7cb
 exports.updateRating = async (req, res, next) => {
   try {
     const userId = req.user.id;

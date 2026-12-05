@@ -3,6 +3,10 @@ import { useDispatch } from 'react-redux';
 import { useNavigate, Link } from 'react-router-dom';
 import api from '../../api/axios';
 import { loginSuccess } from '../../store/authSlice';
+<<<<<<< HEAD
+=======
+import { homeRoutes } from '../../utils/homeRoutes';
+>>>>>>> 3a59eb989138f91c0eefbdc7fa72534d04b5d7cb
 import './Auth.css';
 
 export default function LoginPage() {
@@ -25,9 +29,13 @@ export default function LoginPage() {
     try {
       const res = await api.post('/auth/login', form);
       dispatch(loginSuccess(res.data));
+<<<<<<< HEAD
 
       const homeMap = { admin: '/admin', user: '/stores', owner: '/owner' };
       navigate(homeMap[res.data.user.role] || '/');
+=======
+      navigate(homeRoutes[res.data.user.role] || '/');
+>>>>>>> 3a59eb989138f91c0eefbdc7fa72534d04b5d7cb
     } catch (err) {
       setError(err.response?.data?.message || 'Login failed');
     } finally {

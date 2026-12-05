@@ -2,9 +2,33 @@ import { useState, useEffect } from 'react';
 import api from '../../api/axios';
 import DataTable from '../../components/DataTable';
 import StarRating from '../../components/StarRating';
+<<<<<<< HEAD
 import '../../pages/admin/Admin.css';
 import './Owner.css';
 
+=======
+import '../admin/Admin.css';
+import './Owner.css';
+
+const columns = [
+  { key: 'name', label: 'Name' },
+  { key: 'email', label: 'Email' },
+  { key: 'rating', label: 'Rating', sortable: false },
+];
+
+const renderCell = (row, key) => {
+  if (key === 'rating') {
+    return (
+      <div className="rating-display">
+        <StarRating value={row.rating} readonly size="sm" />
+        <span className="rating-number">{row.rating}</span>
+      </div>
+    );
+  }
+  return row[key] || '—';
+};
+
+>>>>>>> 3a59eb989138f91c0eefbdc7fa72534d04b5d7cb
 export default function OwnerDashboard() {
   const [data, setData] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -27,6 +51,7 @@ export default function OwnerDashboard() {
   if (loading) return <div className="page-content"><div className="loading-state">Loading…</div></div>;
   if (error) return <div className="page-content"><div className="auth-error">{error}</div></div>;
 
+<<<<<<< HEAD
   const columns = [
     { key: 'name', label: 'Name' },
     { key: 'email', label: 'Email' },
@@ -45,6 +70,8 @@ export default function OwnerDashboard() {
     return row[key] || '—';
   };
 
+=======
+>>>>>>> 3a59eb989138f91c0eefbdc7fa72534d04b5d7cb
   return (
     <div className="page-content">
       <div className="page-header">
@@ -54,7 +81,10 @@ export default function OwnerDashboard() {
         </div>
       </div>
 
+<<<<<<< HEAD
       {/* Store Info + Avg Rating */}
+=======
+>>>>>>> 3a59eb989138f91c0eefbdc7fa72534d04b5d7cb
       <div className="owner-overview" id="owner-overview">
         <div className="owner-store-card">
           <div className="detail-grid">
@@ -83,7 +113,10 @@ export default function OwnerDashboard() {
         </div>
       </div>
 
+<<<<<<< HEAD
       {/* Raters List */}
+=======
+>>>>>>> 3a59eb989138f91c0eefbdc7fa72534d04b5d7cb
       <div className="raters-section">
         <h2>Recent Ratings</h2>
         <DataTable

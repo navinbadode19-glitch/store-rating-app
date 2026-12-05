@@ -61,6 +61,7 @@ npm run dev
 
 The frontend runs at `http://localhost:5173` and the API at `http://localhost:5000`.
 
+<<<<<<< HEAD
 ## Vercel Deployment
 
 Deploy the frontend and backend as separate Vercel projects:
@@ -72,6 +73,8 @@ Deploy the frontend and backend as separate Vercel projects:
 
 Use a remotely hosted MySQL-compatible database; `DB_HOST=localhost` will not work from Vercel. `PORT` is managed by Vercel and does not need to be set. Redeploy after changing environment variables.
 
+=======
+>>>>>>> 3a59eb989138f91c0eefbdc7fa72534d04b5d7cb
 ## Default Credentials (after seeding)
 
 | Role  | Email                      | Password    |
@@ -80,6 +83,12 @@ Use a remotely hosted MySQL-compatible database; `DB_HOST=localhost` will not wo
 | Owner | owner@storerating.com      | Owner@1234  |
 | Owner | owner2@storerating.com     | Owner@1234  |
 | Owner | owner3@storerating.com     | Owner@1234  |
+<<<<<<< HEAD
+=======
+| Owner | owner4@storerating.com     | Owner@1234  |
+| Owner | owner5@storerating.com     | Owner@1234  |
+| Owner | owner6@storerating.com     | Owner@1234  |
+>>>>>>> 3a59eb989138f91c0eefbdc7fa72534d04b5d7cb
 | User  | user1@storerating.com to user6@storerating.com | User@12345 |
 
 ## API Endpoints
@@ -104,7 +113,11 @@ Use a remotely hosted MySQL-compatible database; `DB_HOST=localhost` will not wo
 
 | Field    | Rule                                                                  |
 |----------|-----------------------------------------------------------------------|
+<<<<<<< HEAD
 | Name     | 1–60 characters (Max 60 chars)                                       |
+=======
+| Name     | 20–60 characters (users and stores)                                  |
+>>>>>>> 3a59eb989138f91c0eefbdc7fa72534d04b5d7cb
 | Email    | Valid email format                                                    |
 | Password | 8–16 chars, at least one uppercase letter and one special character   |
 | Address  | Maximum 400 characters                                                |
@@ -122,6 +135,10 @@ store-rating-app/
 │   │   ├── controllers/    # Business logic
 │   │   ├── middleware/     # verifyToken, allowRoles, validate, errorHandler
 │   │   ├── validators/    # Joi schemas
+<<<<<<< HEAD
+=======
+│   │   ├── utils/         # Rating rounding helper
+>>>>>>> 3a59eb989138f91c0eefbdc7fa72534d04b5d7cb
 │   │   └── app.js         # Express app setup
 │   ├── seed.js            # Database seeder
 │   ├── server.js          # Entry point
@@ -132,7 +149,11 @@ store-rating-app/
 │   │   ├── store/         # Redux store + auth slice
 │   │   ├── components/    # Navbar, DataTable, StarRating, ProtectedRoute
 │   │   ├── pages/         # Role-based page components
+<<<<<<< HEAD
 │   │   ├── utils/         # Validation rules
+=======
+│   │   ├── utils/         # Validation rules, role home routes
+>>>>>>> 3a59eb989138f91c0eefbdc7fa72534d04b5d7cb
 │   │   └── App.jsx        # Routes + Redux Provider
 │   └── .env.example
 └── README.md

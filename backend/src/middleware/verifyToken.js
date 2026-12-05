@@ -1,9 +1,12 @@
 const jwt = require('jsonwebtoken');
 
+<<<<<<< HEAD
 /**
  * Verifies the JWT from the Authorization header.
  * Attaches { id, role } to req.user on success.
  */
+=======
+>>>>>>> 3a59eb989138f91c0eefbdc7fa72534d04b5d7cb
 const verifyToken = (req, res, next) => {
   const authHeader = req.headers.authorization;
 

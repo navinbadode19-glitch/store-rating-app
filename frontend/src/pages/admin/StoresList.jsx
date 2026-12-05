@@ -5,6 +5,16 @@ import DataTable from '../../components/DataTable';
 import StarRating from '../../components/StarRating';
 import './Admin.css';
 
+<<<<<<< HEAD
+=======
+const columns = [
+  { key: 'name', label: 'Store Name' },
+  { key: 'email', label: 'Email' },
+  { key: 'address', label: 'Address' },
+  { key: 'rating', label: 'Rating', sortable: true },
+];
+
+>>>>>>> 3a59eb989138f91c0eefbdc7fa72534d04b5d7cb
 export default function StoresList() {
   const [stores, setStores] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -40,6 +50,7 @@ export default function StoresList() {
     fetchStores();
   };
 
+<<<<<<< HEAD
   const columns = [
     { key: 'name', label: 'Store Name' },
     { key: 'email', label: 'Email' },
@@ -47,6 +58,8 @@ export default function StoresList() {
     { key: 'rating', label: 'Rating', sortable: true },
   ];
 
+=======
+>>>>>>> 3a59eb989138f91c0eefbdc7fa72534d04b5d7cb
   const renderCell = (row, key) => {
     if (key === 'rating') {
       return (

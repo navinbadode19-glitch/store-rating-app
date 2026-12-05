@@ -4,7 +4,11 @@
   justify-content: space-between;
   padding: 0 2rem;
   height: 64px;
+<<<<<<< HEAD
   background: linear-gradient(135deg, #0D0E11, #16181D);
+=======
+  background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+>>>>>>> 3a59eb989138f91c0eefbdc7fa72534d04b5d7cb
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
   position: sticky;
   top: 0;
@@ -17,19 +21,32 @@
   align-items: center;
   gap: 0.5rem;
   text-decoration: none;
+<<<<<<< HEAD
   color: #E2E8F0;
+=======
+  color: #fff;
+>>>>>>> 3a59eb989138f91c0eefbdc7fa72534d04b5d7cb
   font-weight: 700;
   font-size: 1.25rem;
 }
 
 .logo-icon {
   font-size: 1.5rem;
+<<<<<<< HEAD
   color: #E5A93C;
   filter: drop-shadow(0 0 8px rgba(229, 169, 60, 0.35));
 }
 
 .logo-text {
   background: linear-gradient(135deg, #E5A93C, #C88F2D);
+=======
+  color: #f0b429;
+  filter: drop-shadow(0 0 8px rgba(240, 180, 41, 0.5));
+}
+
+.logo-text {
+  background: linear-gradient(135deg, #f0b429, #e8850c);
+>>>>>>> 3a59eb989138f91c0eefbdc7fa72534d04b5d7cb
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -51,7 +68,11 @@
 }
 
 .nav-link:hover {
+<<<<<<< HEAD
   color: #E2E8F0;
+=======
+  color: #fff;
+>>>>>>> 3a59eb989138f91c0eefbdc7fa72534d04b5d7cb
   background: rgba(255, 255, 255, 0.08);
 }
 
@@ -67,8 +88,13 @@
   font-size: 0.65rem;
   font-weight: 700;
   letter-spacing: 0.5px;
+<<<<<<< HEAD
   background: linear-gradient(135deg, #E5A93C, #C88F2D);
   color: #0D0E11;
+=======
+  background: linear-gradient(135deg, #f0b429, #e8850c);
+  color: #0f0c29;
+>>>>>>> 3a59eb989138f91c0eefbdc7fa72534d04b5d7cb
 }
 
 .user-name {

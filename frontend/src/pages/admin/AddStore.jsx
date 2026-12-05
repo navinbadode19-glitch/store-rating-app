@@ -1,7 +1,11 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import api from '../../api/axios';
+<<<<<<< HEAD
 import { validateEmail, validateAddress } from '../../utils/validation';
+=======
+import { validateName, validateEmail, validateAddress } from '../../utils/validation';
+>>>>>>> 3a59eb989138f91c0eefbdc7fa72534d04b5d7cb
 import './Admin.css';
 
 export default function AddStore() {
@@ -18,12 +22,23 @@ export default function AddStore() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+<<<<<<< HEAD
     const errs = {};
     if (!form.name) errs.name = 'Store name is required';
     const emailErr = validateEmail(form.email);
     if (emailErr) errs.email = emailErr;
     const addrErr = validateAddress(form.address);
     if (addrErr) errs.address = addrErr;
+=======
+
+    const errs = {};
+    const nameErr = validateName(form.name);
+    if (nameErr) errs.name = nameErr;
+    const emailErr = validateEmail(form.email);
+    if (emailErr) errs.email = emailErr;
+    const addressErr = validateAddress(form.address);
+    if (addressErr) errs.address = addressErr;
+>>>>>>> 3a59eb989138f91c0eefbdc7fa72534d04b5d7cb
     if (!form.ownerId) errs.ownerId = 'Owner ID is required';
 
     if (Object.keys(errs).length > 0) {
@@ -60,7 +75,11 @@ export default function AddStore() {
 
           <div className="form-group">
             <label htmlFor="name">Store Name</label>
+<<<<<<< HEAD
             <input type="text" id="name" name="name" value={form.name} onChange={handleChange} placeholder="Store name" required />
+=======
+            <input type="text" id="name" name="name" value={form.name} onChange={handleChange} placeholder="20-60 characters" required />
+>>>>>>> 3a59eb989138f91c0eefbdc7fa72534d04b5d7cb
             {errors.name && <span className="field-error">{errors.name}</span>}
           </div>
 

@@ -1,8 +1,13 @@
 const { Op, fn, col, literal } = require('sequelize');
 const bcrypt = require('bcryptjs');
 const { User, Store, Rating } = require('../models');
+<<<<<<< HEAD
 
 // ── Helpers ───────────────────────────────────────────────────
+=======
+const { roundAverage } = require('../utils/rating');
+
+>>>>>>> 3a59eb989138f91c0eefbdc7fa72534d04b5d7cb
 function buildWhere(query, fields) {
   const where = {};
   fields.forEach((f) => {
@@ -13,6 +18,7 @@ function buildWhere(query, fields) {
   return where;
 }
 
+<<<<<<< HEAD
 function buildOrder(query, allowed) {
   const sortBy = allowed.includes(query.sortBy) ? query.sortBy : allowed[0];
   const order = query.order === 'desc' ? 'DESC' : 'ASC';
@@ -20,6 +26,8 @@ function buildOrder(query, allowed) {
 }
 
 // ── Dashboard ─────────────────────────────────────────────────
+=======
+>>>>>>> 3a59eb989138f91c0eefbdc7fa72534d04b5d7cb
 exports.dashboard = async (req, res, next) => {
   try {
     const totalUsers = await User.count();
@@ -31,7 +39,10 @@ exports.dashboard = async (req, res, next) => {
   }
 };
 
+<<<<<<< HEAD
 // ── Users ─────────────────────────────────────────────────────
+=======
+>>>>>>> 3a59eb989138f91c0eefbdc7fa72534d04b5d7cb
 exports.addUser = async (req, res, next) => {
   try {
     const { name, email, password, address, role } = req.body;
@@ -55,6 +66,7 @@ exports.addUser = async (req, res, next) => {
 
 exports.listUsers = async (req, res, next) => {
   try {
+<<<<<<< HEAD
     const where = buildWhere(req.query, ['name', 'email', 'address', 'role']);
 
     // If role filter is exact match
@@ -67,6 +79,25 @@ exports.listUsers = async (req, res, next) => {
     const users = await User.findAll({
       where,
       order,
+=======
+    const where = buildWhere(req.query, ['name', 'email', 'address']);
+
+    // a valid role is matched exactly, anything else falls back to LIKE
+    const { role } = req.query;
+    if (role) {
+      where.role = ['admin', 'user', 'owner'].includes(role)
+        ? role
+        : { [Op.like]: `%${role}%` };
+    }
+
+    const sortColumns = ['name', 'email', 'address', 'role', 'created_at'];
+    const sortBy = sortColumns.includes(req.query.sortBy) ? req.query.sortBy : 'name';
+    const order = req.query.order === 'desc' ? 'DESC' : 'ASC';
+
+    const users = await User.findAll({
+      where,
+      order: [[sortBy, order]],
+>>>>>>> 3a59eb989138f91c0eefbdc7fa72534d04b5d7cb
       attributes: ['id', 'name', 'email', 'address', 'role', 'created_at'],
     });
 
@@ -88,7 +119,10 @@ exports.getUserDetails = async (req, res, next) => {
 
     const result = user.toJSON();
 
+<<<<<<< HEAD
     // If the user is an owner, include their store's average rating
+=======
+>>>>>>> 3a59eb989138f91c0eefbdc7fa72534d04b5d7cb
     if (user.role === 'owner') {
       const store = await Store.findOne({
         where: { owner_id: user.id },
@@ -101,10 +135,14 @@ exports.getUserDetails = async (req, res, next) => {
           attributes: [[fn('AVG', col('rating')), 'averageRating']],
           raw: true,
         });
+<<<<<<< HEAD
         result.store = {
           ...store.toJSON(),
           averageRating: avg.averageRating ? parseFloat(parseFloat(avg.averageRating).toFixed(1)) : null,
         };
+=======
+        result.store = { ...store.toJSON(), averageRating: roundAverage(avg.averageRating) };
+>>>>>>> 3a59eb989138f91c0eefbdc7fa72534d04b5d7cb
       }
     }
 
@@ -114,18 +152,27 @@ exports.getUserDetails = async (req, res, next) => {
   }
 };
 
+<<<<<<< HEAD
 // ── Stores ────────────────────────────────────────────────────
+=======
+>>>>>>> 3a59eb989138f91c0eefbdc7fa72534d04b5d7cb
 exports.addStore = async (req, res, next) => {
   try {
     const { name, email, address, ownerId } = req.body;
 
+<<<<<<< HEAD
     // Verify owner exists and is an owner
+=======
+>>>>>>> 3a59eb989138f91c0eefbdc7fa72534d04b5d7cb
     const owner = await User.findByPk(ownerId);
     if (!owner || owner.role !== 'owner') {
       return res.status(400).json({ message: 'Invalid owner. User must have owner role.' });
     }
 
+<<<<<<< HEAD
     // Check owner doesn't already have a store
+=======
+>>>>>>> 3a59eb989138f91c0eefbdc7fa72534d04b5d7cb
     const existingStore = await Store.findOne({ where: { owner_id: ownerId } });
     if (existingStore) {
       return res.status(409).json({ message: 'This owner already has a store.' });
@@ -147,6 +194,7 @@ exports.addStore = async (req, res, next) => {
 exports.listStores = async (req, res, next) => {
   try {
     const where = buildWhere(req.query, ['name', 'email', 'address']);
+<<<<<<< HEAD
     const sortBy = req.query.sortBy || 'name';
     const orderDir = req.query.order === 'desc' ? 'DESC' : 'ASC';
 
@@ -165,6 +213,16 @@ exports.listStores = async (req, res, next) => {
           attributes: [],
         },
       ],
+=======
+    const sortColumns = ['name', 'email', 'address', 'rating'];
+    const sortBy = sortColumns.includes(req.query.sortBy) ? req.query.sortBy : 'name';
+    const orderDir = req.query.order === 'desc' ? 'DESC' : 'ASC';
+
+    const stores = await Store.findAll({
+      where,
+      attributes: { include: [[fn('AVG', col('ratings.rating')), 'averageRating']] },
+      include: [{ model: Rating, as: 'ratings', attributes: [] }],
+>>>>>>> 3a59eb989138f91c0eefbdc7fa72534d04b5d7cb
       group: ['Store.id'],
       order: sortBy === 'rating'
         ? [[literal('averageRating'), orderDir]]
@@ -173,11 +231,17 @@ exports.listStores = async (req, res, next) => {
     });
 
     const result = stores.map((s) => {
+<<<<<<< HEAD
       const plain = s.toJSON();
       plain.averageRating = plain.averageRating
         ? parseFloat(parseFloat(plain.averageRating).toFixed(1))
         : null;
       return plain;
+=======
+      const store = s.toJSON();
+      store.averageRating = roundAverage(store.averageRating);
+      return store;
+>>>>>>> 3a59eb989138f91c0eefbdc7fa72534d04b5d7cb
     });
 
     res.json(result);

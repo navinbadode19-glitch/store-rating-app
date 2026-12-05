@@ -1,6 +1,10 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
 
+<<<<<<< HEAD
 /* ── Reset & Base ────────────────────────────────────────────── */
+=======
+/* Reset & base */
+>>>>>>> 3a59eb989138f91c0eefbdc7fa72534d04b5d7cb
 *,
 *::before,
 *::after {
@@ -17,8 +21,13 @@ html {
 
 body {
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+<<<<<<< HEAD
   background: linear-gradient(160deg, #0D0E11 0%, #16181D 100%);
   color: #E2E8F0;
+=======
+  background: linear-gradient(160deg, #0f0c29 0%, #1a1145 40%, #302b63 70%, #24243e 100%);
+  color: rgba(255, 255, 255, 0.9);
+>>>>>>> 3a59eb989138f91c0eefbdc7fa72534d04b5d7cb
   min-height: 100vh;
   line-height: 1.6;
 }
@@ -27,7 +36,11 @@ body {
   min-height: 100vh;
 }
 
+<<<<<<< HEAD
 /* ── Scrollbar ───────────────────────────────────────────────── */
+=======
+/* Scrollbar */
+>>>>>>> 3a59eb989138f91c0eefbdc7fa72534d04b5d7cb
 ::-webkit-scrollbar {
   width: 8px;
 }
@@ -45,13 +58,21 @@ body {
   background: rgba(255, 255, 255, 0.2);
 }
 
+<<<<<<< HEAD
 /* ── Links ───────────────────────────────────────────────────── */
+=======
+/* Links */
+>>>>>>> 3a59eb989138f91c0eefbdc7fa72534d04b5d7cb
 a {
   color: inherit;
   text-decoration: none;
 }
 
+<<<<<<< HEAD
 /* ── Success message ─────────────────────────────────────────── */
+=======
+/* Success message */
+>>>>>>> 3a59eb989138f91c0eefbdc7fa72534d04b5d7cb
 .success-msg {
   padding: 0.75rem 1rem;
   border-radius: 10px;
@@ -62,8 +83,15 @@ a {
   text-align: center;
 }
 
+<<<<<<< HEAD
 /* ── Selection ───────────────────────────────────────────────── */
 ::selection {
   background: rgba(229, 169, 60, 0.3);
   color: #E2E8F0;
+=======
+/* Selection */
+::selection {
+  background: rgba(240, 180, 41, 0.3);
+  color: #fff;
+>>>>>>> 3a59eb989138f91c0eefbdc7fa72534d04b5d7cb
 }

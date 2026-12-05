@@ -2,10 +2,13 @@ const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
 const { User } = require('../models');
 
+<<<<<<< HEAD
 /**
  * POST /api/auth/register
  * Public signup — always sets role = 'user'.
  */
+=======
+>>>>>>> 3a59eb989138f91c0eefbdc7fa72534d04b5d7cb
 exports.register = async (req, res, next) => {
   try {
     const { name, email, password, address } = req.body;
@@ -16,6 +19,10 @@ exports.register = async (req, res, next) => {
     }
 
     const hash = await bcrypt.hash(password, 10);
+<<<<<<< HEAD
+=======
+    // public signup is always a normal user
+>>>>>>> 3a59eb989138f91c0eefbdc7fa72534d04b5d7cb
     const user = await User.create({ name, email, password: hash, address, role: 'user' });
 
     res.status(201).json({
@@ -27,10 +34,13 @@ exports.register = async (req, res, next) => {
   }
 };
 
+<<<<<<< HEAD
 /**
  * POST /api/auth/login
  * Returns JWT containing id and role.
  */
+=======
+>>>>>>> 3a59eb989138f91c0eefbdc7fa72534d04b5d7cb
 exports.login = async (req, res, next) => {
   try {
     const { email, password } = req.body;
@@ -60,10 +70,13 @@ exports.login = async (req, res, next) => {
   }
 };
 
+<<<<<<< HEAD
 /**
  * PUT /api/auth/password
  * Change password — requires currentPassword and newPassword.
  */
+=======
+>>>>>>> 3a59eb989138f91c0eefbdc7fa72534d04b5d7cb
 exports.changePassword = async (req, res, next) => {
   try {
     const { currentPassword, newPassword } = req.body;
