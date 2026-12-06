@@ -28,7 +28,12 @@ export default function LoginPage() {
       dispatch(loginSuccess(res.data));
       navigate(homeRoutes[res.data.user.role] || '/');
     } catch (err) {
-      setError(err.response?.data?.message || 'Login failed');
+      setError(
+        err.response?.data?.message
+          || (err.request
+            ? 'Cannot reach the API. Check that the backend is running and the frontend origin is allowed.'
+            : 'Login failed.')
+      );
     } finally {
       setLoading(false);
     }

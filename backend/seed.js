@@ -1,26 +1,33 @@
-// Wipes and recreates all tables, then loads sample data. Run with: node seed.js
+// Loads sample data without deleting existing records.
 require('dotenv').config();
 const bcrypt = require('bcryptjs');
 const { sequelize, User, Store, Rating } = require('./src/models');
 
 async function seed() {
   try {
+    if (process.env.NODE_ENV === 'production') {
+      throw new Error('Sample seeding is disabled in production.');
+    }
+
     await sequelize.authenticate();
     console.log('✓ Database connected.');
 
-    await sequelize.sync({ force: true });
-    console.log('✓ Tables recreated.');
+    await sequelize.sync({ alter: process.env.NODE_ENV !== 'production' });
+    console.log('✓ Tables synchronized.');
 
     const adminHash = await bcrypt.hash('Admin@1234', 10);
     const ownerHash = await bcrypt.hash('Owner@1234', 10);
     const userHash = await bcrypt.hash('User@12345', 10);
 
-    await User.create({
+    await User.findOrCreate({
+      where: { email: 'admin@storerating.com' },
+      defaults: {
       name: 'System Administrator',
       email: 'admin@storerating.com',
       password: adminHash,
       address: '100 Tech HQ Plaza, Silicon Valley, CA',
       role: 'admin',
+      },
     });
 
     const ownerList = [
@@ -34,7 +41,11 @@ async function seed() {
 
     const owners = [];
     for (const o of ownerList) {
-      owners.push(await User.create({ ...o, password: ownerHash, role: 'owner' }));
+      const [owner] = await User.findOrCreate({
+        where: { email: o.email },
+        defaults: { ...o, password: ownerHash, role: 'owner' },
+      });
+      owners.push(owner);
     }
 
     const userList = [
@@ -48,7 +59,11 @@ async function seed() {
 
     const users = [];
     for (const u of userList) {
-      users.push(await User.create({ ...u, password: userHash, role: 'user' }));
+      const [user] = await User.findOrCreate({
+        where: { email: u.email },
+        defaults: { ...u, password: userHash, role: 'user' },
+      });
+      users.push(user);
     }
     console.log(`✓ Created 1 Admin, ${owners.length} Owners, and ${users.length} Users.`);
 
@@ -94,7 +109,11 @@ async function seed() {
 
     const stores = [];
     for (const s of storesData) {
-      stores.push(await Store.create(s));
+      const [store] = await Store.findOrCreate({
+        where: { email: s.email },
+        defaults: s,
+      });
+      stores.push(store);
     }
     console.log(`✓ Created ${stores.length} Stores.`);
 
@@ -109,7 +128,10 @@ async function seed() {
     ];
 
     for (const [u, s, rating] of ratingData) {
-      await Rating.create({ user_id: users[u].id, store_id: stores[s].id, rating });
+      await Rating.findOrCreate({
+        where: { user_id: users[u].id, store_id: stores[s].id },
+        defaults: { user_id: users[u].id, store_id: stores[s].id, rating },
+      });
     }
     console.log(`✓ Added ${ratingData.length} sample ratings across stores.`);
 

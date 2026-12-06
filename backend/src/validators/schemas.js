@@ -8,7 +8,7 @@ const nameRule = Joi.string().min(20).max(60).required().messages({
   'string.max': 'Name must be at most 60 characters',
 });
 
-const emailRule = Joi.string().email().max(255).required();
+const emailRule = Joi.string().email().max(255).lowercase().trim().required();
 
 const passwordRule = Joi.string().pattern(passwordPattern).required().messages({
   'string.pattern.base': 'Password must be 8-16 chars with at least one uppercase and one special character',

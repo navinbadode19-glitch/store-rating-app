@@ -3,10 +3,23 @@ import { createSlice } from '@reduxjs/toolkit';
 const savedUser = localStorage.getItem('user');
 const savedToken = localStorage.getItem('token');
 
+let parsedUser = null;
+if (savedUser) {
+  try {
+    parsedUser = JSON.parse(savedUser);
+  } catch {
+    localStorage.removeItem('user');
+  }
+}
+
+if (savedToken && !parsedUser) {
+  localStorage.removeItem('token');
+}
+
 const initialState = {
-  user: savedUser ? JSON.parse(savedUser) : null,
-  token: savedToken || null,
-  isAuthenticated: !!savedToken,
+  user: parsedUser,
+  token: savedToken && parsedUser ? savedToken : null,
+  isAuthenticated: !!savedToken && !!parsedUser,
 };
 
 const authSlice = createSlice({

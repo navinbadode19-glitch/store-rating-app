@@ -9,8 +9,33 @@ const ownerRoutes = require('./routes/owner');
 
 const app = express();
 
-app.use(cors());
-app.use(express.json());
+const allowedOrigins = (process.env.CORS_ORIGIN || '')
+  .split(',')
+  .map((origin) => origin.trim())
+  .filter(Boolean);
+
+app.use(cors({
+  origin(origin, callback) {
+    if (!origin || allowedOrigins.includes(origin)) return callback(null, true);
+
+    if (!process.env.CORS_ORIGIN && process.env.NODE_ENV !== 'production') {
+      try {
+        const url = new URL(origin);
+        const port = Number(url.port);
+        const isLocalDevOrigin = url.protocol === 'http:'
+          && ['localhost', '127.0.0.1'].includes(url.hostname)
+          && port >= 5173
+          && port <= 5199;
+        if (isLocalDevOrigin) return callback(null, true);
+      } catch {
+        return callback(new Error('Origin is not allowed by CORS'));
+      }
+    }
+
+    return callback(new Error('Origin is not allowed by CORS'));
+  },
+}));
+app.use(express.json({ limit: '100kb' }));
 
 app.use('/api/auth', authRoutes);
 app.use('/api/admin', adminRoutes);

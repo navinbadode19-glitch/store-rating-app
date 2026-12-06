@@ -26,7 +26,8 @@ exports.dashboard = async (req, res, next) => {
 
 exports.addUser = async (req, res, next) => {
   try {
-    const { name, email, password, address, role } = req.body;
+    const { name, password, address, role } = req.body;
+    const email = req.body.email.trim().toLowerCase();
 
     const existing = await User.findOne({ where: { email } });
     if (existing) {
@@ -75,7 +76,12 @@ exports.listUsers = async (req, res, next) => {
 
 exports.getUserDetails = async (req, res, next) => {
   try {
-    const user = await User.findByPk(req.params.id, {
+    const userId = Number.parseInt(req.params.id, 10);
+    if (!Number.isInteger(userId) || userId < 1) {
+      return res.status(400).json({ message: 'Invalid user ID.' });
+    }
+
+    const user = await User.findByPk(userId, {
       attributes: ['id', 'name', 'email', 'address', 'role', 'created_at'],
     });
 
@@ -109,7 +115,8 @@ exports.getUserDetails = async (req, res, next) => {
 
 exports.addStore = async (req, res, next) => {
   try {
-    const { name, email, address, ownerId } = req.body;
+    const { name, address, ownerId } = req.body;
+    const email = req.body.email.trim().toLowerCase();
 
     const owner = await User.findByPk(ownerId);
     if (!owner || owner.role !== 'owner') {

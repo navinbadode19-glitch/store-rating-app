@@ -53,7 +53,10 @@ exports.listStores = async (req, res, next) => {
 exports.submitRating = async (req, res, next) => {
   try {
     const userId = req.user.id;
-    const storeId = parseInt(req.params.id, 10);
+    const storeId = Number.parseInt(req.params.id, 10);
+    if (!Number.isInteger(storeId) || storeId < 1) {
+      return res.status(400).json({ message: 'Invalid store ID.' });
+    }
 
     const store = await Store.findByPk(storeId);
     if (!store) {
@@ -80,7 +83,10 @@ exports.submitRating = async (req, res, next) => {
 exports.updateRating = async (req, res, next) => {
   try {
     const userId = req.user.id;
-    const storeId = parseInt(req.params.id, 10);
+    const storeId = Number.parseInt(req.params.id, 10);
+    if (!Number.isInteger(storeId) || storeId < 1) {
+      return res.status(400).json({ message: 'Invalid store ID.' });
+    }
 
     const existing = await Rating.findOne({ where: { user_id: userId, store_id: storeId } });
     if (!existing) {

@@ -4,7 +4,8 @@ const { User } = require('../models');
 
 exports.register = async (req, res, next) => {
   try {
-    const { name, email, password, address } = req.body;
+    const { name, password, address } = req.body;
+    const email = req.body.email.trim().toLowerCase();
 
     const existing = await User.findOne({ where: { email } });
     if (existing) {
@@ -26,7 +27,8 @@ exports.register = async (req, res, next) => {
 
 exports.login = async (req, res, next) => {
   try {
-    const { email, password } = req.body;
+    const { password } = req.body;
+    const email = req.body.email.trim().toLowerCase();
 
     const user = await User.findOne({ where: { email } });
     if (!user) {

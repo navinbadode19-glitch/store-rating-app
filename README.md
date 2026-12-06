@@ -31,7 +31,7 @@ CREATE DATABASE store_rating_db;
 ### 2. Backend Setup
 
 ```bash
-cd store-rating-app/backend
+cd backend
 
 # Configure environment
 cp .env.example .env
@@ -50,7 +50,7 @@ npm run dev
 ### 3. Frontend Setup
 
 ```bash
-cd store-rating-app/frontend
+cd frontend
 
 # Install dependencies
 npm install
@@ -60,6 +60,74 @@ npm run dev
 ```
 
 The frontend runs at `http://localhost:5173` and the API at `http://localhost:5000`.
+
+## Deploying to Vercel
+
+Deploy the frontend and API as **two Vercel projects** from this Git repository.
+The API is an Express app exported from `backend/src/app.js`, which Vercel detects
+when the backend project root is set to `backend`.
+
+### 1. Prepare a production database
+
+Use a hosted MySQL 8 provider that accepts connections from Vercel. Create a
+database and a database user with access to it. Do not use the local `.env`
+credentials or the sample accounts in production.
+
+Before deploying, run the schema and create an initial admin using the
+production database credentials in `backend/.env`:
+
+```powershell
+Set-Location backend
+npm install
+npm run db:sync
+
+# Use a unique password; these values are read only by the local CLI command.
+$env:ADMIN_NAME = 'Production Administrator'
+$env:ADMIN_EMAIL = 'admin@your-domain.com'
+$env:ADMIN_PASSWORD = 'use-a-unique-strong-password'
+npm run create-admin
+
+Remove-Item Env:ADMIN_NAME, Env:ADMIN_EMAIL, Env:ADMIN_PASSWORD
+```
+
+The admin password must be 8–16 characters and include an uppercase letter and
+a special character. `npm run seed` is for local demo data and refuses to run
+when `NODE_ENV=production`.
+
+### 2. Deploy the API
+
+Create a Vercel project connected to this repository with **Root Directory**
+set to `backend`. Add these Production Environment Variables:
+
+| Variable | Value |
+|---|---|
+| `DB_HOST` | Hosted MySQL hostname |
+| `DB_PORT` | MySQL port, usually `3306` |
+| `DB_NAME` | Database name |
+| `DB_USER` | Database user |
+| `DB_PASS` | Database password |
+| `DB_SSL` | `true` if required by your provider; otherwise `false` |
+| `DB_POOL_MAX` | `2` |
+| `JWT_SECRET` | A unique random secret, not a sample value |
+| `CORS_ORIGIN` | Exact frontend production URL, e.g. `https://your-site.vercel.app` |
+
+Deploy and note the API project URL, such as
+`https://your-api.vercel.app`.
+
+### 3. Deploy the frontend
+
+Create a second Vercel project from the same repository with **Root Directory**
+set to `frontend`. Set `VITE_API_URL` to the API URL plus `/api`, for example
+`https://your-api.vercel.app/api`, then deploy.
+
+Set the final frontend URL in the API project's `CORS_ORIGIN` and redeploy the
+API. If you also use Vercel Preview deployments, add their exact frontend URLs
+as comma-separated origins. Vite embeds `VITE_API_URL` at build time, so redeploy
+the frontend after changing it.
+
+Keep all real credentials in Vercel Environment Variables or local ignored
+`.env` files. Never commit them. The default credentials below are only for
+local demo data and must not be used on a public deployment.
 
 ## Default Credentials (after seeding)
 
